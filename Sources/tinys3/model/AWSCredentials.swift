@@ -34,7 +34,7 @@ extension AWSCredentials {
     /// Build `AWSCredentials` from the `AWS_*` environment variables and the `~/.aws/config` and `~/.aws/credentials`
     /// user config files
     /// - Parameter profile: The name of the profile to get the credentials of.
-    ///                      The environment variables only apply to the default profile (like `--profile` in the AWS CLI)
+    ///                      The environment variables only apply to the default profile, like in the AWS CLI
     /// - Returns: Credentials from combining the values from the environment and the user config files
     public static func fromUserConfiguration(profile: AWSProfile = .default) throws -> AWSCredentials {
         let fileConfigs: [AWSProfileConfig] = [
