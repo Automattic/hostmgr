@@ -50,6 +50,10 @@ struct AWSRequest {
         urlRequest.setValue(contentSignature, forHTTPHeaderField: "x-amz-content-sha256")
         urlRequest.setValue(formattedTimestamp(from: date), forHTTPHeaderField: "x-amz-date")
 
+        if let sessionToken = credentials.sessionToken {
+            urlRequest.setValue(sessionToken, forHTTPHeaderField: "x-amz-security-token")
+        }
+
         for (key, value) in extraHeaders {
             urlRequest.setValue(value, forHTTPHeaderField: key)
         }
