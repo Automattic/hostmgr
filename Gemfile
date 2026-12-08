@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-gem 'aws-sdk-s3', '~> 1.246'
+gem 'aws-sdk-s3', '~> 1.247'
 gem 'fastlane', '~> 2.242'
 
 gem 'rubocop', '~> 1.93', require: false
