@@ -16,7 +16,6 @@ struct Hostmgr: AsyncParsableCommand {
             InitCommand.self,
             InstallCommand.self,
             GenerateCommand.self,
-            SetCommand.self,
             BenchmarkCommand.self,
             ConfigCommand.self,
             CacheCommand.self
@@ -30,16 +29,6 @@ struct Hostmgr: AsyncParsableCommand {
 
         throw CleanExit.helpRequest(self)
     }
-}
-
-struct SetCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(
-        commandName: "set",
-        abstract: "Set system values",
-        subcommands: [
-            SetAutomaticLoginPasswordCommand.self
-        ]
-    )
 }
 
 struct InstallCommand: ParsableCommand {

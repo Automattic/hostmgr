@@ -23,7 +23,6 @@ let package = Package(
         // Dependencies declare other packages that this package depends on.
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.8.2"),
         .package(url: "https://github.com/apple/swift-crypto.git", from: "2.6.0"),
-        .package(url: "https://github.com/jkmassel/kcpassword-swift.git", from: "1.0.0"),
         .package(url: "https://github.com/vapor/console-kit.git", .upToNextMajor(from: "4.16.1")),
         .package(url: "https://github.com/swhitty/FlyingFox.git", .upToNextMinor(from: "0.12.3")),
         .package(url: "https://github.com/getsentry/sentry-cocoa.git", .upToNextMajor(from: "8.58.4")),
@@ -36,7 +35,6 @@ let package = Package(
             name: "hostmgr",
             dependencies: [
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-                .product(name: "kcpassword", package: "kcpassword-swift"),
                 .target(name: "libhostmgr")
             ],
             exclude: [
