@@ -48,13 +48,15 @@ struct AWSPresignedDownloadURL {
     }
 
     var queryItems: [URLQueryItem] {
-        [
+        var items = [
             "X-Amz-Algorithm": "AWS4-HMAC-SHA256",
             "X-Amz-Credential": credentials.accessKeyId + "/" + scope.description,
             "X-Amz-Date": formattedTimestamp(from: date),
             "X-Amz-Expires": "\(Int(ttl))",
             "X-Amz-SignedHeaders": signedHeaderString
-        ] .map { URLQueryItem(name: $0.key, value: $0.value ) }
+        ]
+        items["X-Amz-Security-Token"] = credentials.sessionToken
+        return items.map { URLQueryItem(name: $0.key, value: $0.value ) }
     }
 
     var canonicalQueryString: String {

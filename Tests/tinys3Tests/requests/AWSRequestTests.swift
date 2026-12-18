@@ -48,6 +48,27 @@ final class AWSRequestTests: XCTestCase {
         )
     }
 
+    func testThatSessionTokenIsSignedAndSentAsSecurityTokenHeader() throws {
+        let credentials = AWSCredentials(
+            accessKeyId: AWSCredentials.testDefault.accessKeyId,
+            secretKey: AWSCredentials.testDefault.secretKey,
+            region: AWSCredentials.testDefault.region,
+            sessionToken: "test-session-token"
+        )
+        let request = AWSRequest(
+            verb: .head, bucket: testBucketName, path: testObjectKey, credentials: credentials, date: .testDefault
+        )
+
+        XCTAssertEqual("test-session-token", request.urlRequest.value(forHTTPHeaderField: "x-amz-security-token"))
+        XCTAssertTrue(request.signedHeaderString.contains("x-amz-security-token"))
+        XCTAssertNotEqual(defaultRequest.signature, request.signature)
+    }
+
+    func testThatNoSecurityTokenHeaderIsSentWithoutSessionToken() throws {
+        XCTAssertNil(defaultRequest.urlRequest.value(forHTTPHeaderField: "x-amz-security-token"))
+        XCTAssertFalse(defaultRequest.signedHeaderString.contains("x-amz-security-token"))
+    }
+
     func testThatUrlRequestConversionHasAuthorizationHeader() throws {
 //        XCTAssertEqual(
 //            defaultRequest.authorizationHeaderValue,
