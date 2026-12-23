@@ -241,14 +241,18 @@ enum HTTPMethod: String {
     case patch = "PATCH"
 }
 
-extension URLQueryItem {
-    var escapedValue: String? {
-        var characterSet = CharacterSet.urlQueryAllowed
-        characterSet.remove("/")
+extension CharacterSet {
+    static let awsUnreserved = CharacterSet(charactersIn: "a"..."z")
+        .union(CharacterSet(charactersIn: "A"..."Z"))
+        .union(CharacterSet(charactersIn: "0"..."9"))
+        .union(CharacterSet(charactersIn: "-._~"))
+}
 
-        return value?
-            .addingPercentEncoding(withAllowedCharacters: characterSet)?
-            .replacingOccurrences(of: "/", with: "%2F")
+extension URLQueryItem {
+    /// SigV4 requires every character but the RFC 3986 unreserved ones to be percent-encoded (including `+` and `=`,
+    /// which `urlQueryAllowed` leaves as-is, and which base64 session tokens contain)
+    var escapedValue: String? {
+        value?.addingPercentEncoding(withAllowedCharacters: .awsUnreserved)
     }
 }
 

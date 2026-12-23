@@ -70,5 +70,21 @@ https://examplebucket.s3.amazonaws.com/test.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256
 """
         XCTAssertEqual(correctURL, request.url.absoluteString)
     }
+
+    func testThatSessionTokenIsSignedAsSecurityTokenQueryItem() throws {
+        let credentials = AWSCredentials(
+            accessKeyId: AWSCredentials.testDefault.accessKeyId,
+            secretKey: AWSCredentials.testDefault.secretKey,
+            region: AWSCredentials.testDefault.region,
+            sessionToken: "test/session+token=="
+        )
+        let tokenRequest = AWSPresignedDownloadURL(
+            bucket: "examplebucket", key: "/test.txt", ttl: 86400, credentials: credentials, date: .testDefault
+        )
+
+        XCTAssertTrue(tokenRequest.canonicalQueryString.contains("X-Amz-Security-Token=test%2Fsession%2Btoken%3D%3D"))
+        XCTAssertNotEqual(request.signature, tokenRequest.signature)
+        XCTAssertTrue(tokenRequest.url.absoluteString.contains("X-Amz-Security-Token=test%2Fsession%2Btoken%3D%3D"))
+    }
 }
 // swiftlint:enable line_length
